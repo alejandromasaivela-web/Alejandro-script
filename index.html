@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alejandro • Scripts Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: #a0a0b0;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f0f0f5;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .badge-blox {
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .badge-duels {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .badge-universal {
+            background: rgba(167, 139, 250, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .script-box {
+            background: #0d0d14;
+            border: 1px solid #1e1e2e;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #c4b5fd;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #6b6b80;
+            font-size: 0.9rem;
+        }
+
+        .note {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #fbbf24;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Alejandro</h1>
+            <p>Scripts Hub • Blox Fruits & Duels</p>
+        </header>
+
+        <div class="note">
+            📌 Haz clic en <strong>Copiar Script</strong> y pégalo en tu executor. Usa bajo tu propio riesgo.
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                🍎 Blox Fruits
+                <span>Scripts</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Quantum Onyx Project</div>
+                    <span class="badge badge-universal">Universal</span>
+                </div>
+                <div class="script-box" id="script1">loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Quantum-Onyx-Project-32118"))()</div>
+                <button class="copy-btn" onclick="copyScript('script1', this)">
+                    📋 Copiar Script
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">KSHub (Main BF)</div>
+                    <span class="badge badge-blox">Blox Fruits</span>
+                </div>
+                <div class="script-box" id="script2">loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt"))()</div>
+                <button class="copy-btn" onclick="copyScript('script2', this)">
+                    📋 Copiar Script
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Emotes GUI</div>
+                    <span class="badge badge-universal">Universal</span>
+                </div>
+                <div class="script-box" id="script3">loadstring(game:HttpGet("https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua"))()</div>
+                <button class="copy-btn" onclick="copyScript('script3', this)">
+                    📋 Copiar Script
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">AlexsinHub</div>
+                    <span class="badge badge-blox">Blox Fruits</span>
+                </div>
+                <div class="script-box" id="script4">loadstring(game:HttpGet("https://raw.githubusercontent.com/RAYEHUB1/AlexsinHub/refs/heads/AlexsinHub7.dui/AlexsinHub"))()</div>
+                <button class="copy-btn" onclick="copyScript('script4', this)">
+                    📋 Copiar Script
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                ⚔️ Duels
+                <span>Scripts</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">KevenHub</div>
+                    <span class="badge badge-duels">Duels</span>
+                </div>
+                <div class="script-box" id="script5">loadstring(game:HttpGet("https://raw.githubusercontent.com/nicopnicop512-tech/Duels/refs/heads/main/KevenHub.lua"))()</div>
+                <button class="copy-btn" onclick="copyScript('script5', this)">
+                    📋 Copiar Script
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            Alejandro Script Hub • Hecho para uso personal
+        </footer>
+    </div>
+
+    <script>
+        function copyScript(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const original = btn.innerHTML;
+                btn.innerHTML = '✅ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                btn.innerHTML = '✅ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copiar Script';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
